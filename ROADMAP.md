@@ -8,7 +8,19 @@
 - [ ] Correct search: real FAQ timestamps, no fabricated category dates, date-range semantics, both FAQ and category ACLs, safe query and author parameters, all sorts and pagination. Production legacy query differs from current development code; Core resilience tracked independently in Geeklog-Core/geeklog#1333.
 - [ ] Audit language loader and UTF-8 fallback, SQL installation syntax, CSRF, XSS and PHP compatibility; MySQL/MariaDB tests; PostgreSQL only if supported.
 - [ ] Validate new install and upgrade from 1.2.0.3 and development 1.3.0, preserve data, test editors in browser and search with strict SQL modes.
+- [ ] Implement and validate optional FAQ Manager 0.9.3 migration, including legacy autotags and URLs (see dedicated section below).
 - [ ] Update changelog/docs, build and inspect ZIP, verify CI and functional tests before release. No official publication until validation.
+
+### FAQ Manager 0.9.3 migration (required for 1.3.0)
+
+Provide an optional, administrator-only migration tool from the distinct legacy FAQ Manager plugin to FAQ 1.3.0. Audit the actual 0.9.3 source and schema before implementing mappings; do not assume the historical FAQMAN import or compatibility patch is sufficient.
+
+- Inventory source tables, categories, questions, answers, IDs, ordering, hits, dates, ownership, groups, permissions, configuration and encoding. Preserve real values; leave unknown dates unknown.
+- Inspect legacy import code and `faqman_autolink_patch`, including existing `FAQMAN_` ID mapping. Establish deterministic category/question ID mappings and handle collisions without overwriting existing FAQ content.
+- Inventory all FAQ Manager autotag names, syntax, parameters, category/question targets, custom labels and legacy URLs from source and representative content. Compare with FAQ's `faq`, `faqcat`, `faqembed`, `faqrelated` and `faq-context`. Preserve existing content through compatible aliases or an explicit, previewable rewrite with a migration map; avoid duplicate tag registration when both plugins are active. Preserve old links through verified mappings/redirects where feasible; document unsupported cases.
+- Provide a read-only dry run with counts, conflicts, missing targets and permission anomalies; explicit execution with admin authorization and CSRF protection; repeatable/resumable imports without duplicates; backup and rollback guidance. Never delete source tables or disable/uninstall the source plugin automatically.
+- Validate on an isolated copy with representative FAQ Manager 0.9.3 data: counts, IDs, content/UTF-8, ACLs including anonymous/member access, old autotags in articles/static pages/comments/blocks where supported, links, search, repeated import, collision handling and rollback. Verify coexistence and cutover without broken tags or content exposure.
+- Document the migration and include the validated tool in the 1.3.0 distribution. No production migration or official release without validation.
 
 Baseline audit: master installer declares 1.2.0.3, development declares 1.3.0. Release/tag inventory and functional tests remain pending. Historical roadmap below is retained for context; its 2.1.1 support target is superseded.
 
