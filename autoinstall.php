@@ -40,7 +40,7 @@ function plugin_autoinstall_faq($pi_name)
         'pi_name'         => $pi_name,
         'pi_display_name' => $pi_display_name,
         'pi_version'      => '1.3.0',
-        'pi_gl_version'   => '2.1.1',
+        'pi_gl_version'   => '2.2.2',
         'pi_homepage'     => 'https://github.com/Geeklog-Plugins/faq'
     );
 
@@ -103,7 +103,7 @@ function plugin_postinstall_faq($pi_name)
 
 function plugin_compatible_with_this_version_faq($pi_name)
 {
-    if (!defined('VERSION') || version_compare(VERSION, '2.1.1', '<')) {
+    if (!defined('VERSION') || version_compare(VERSION, '2.2.2', '<')) {
         return false;
     }
 
