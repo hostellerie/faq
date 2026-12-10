@@ -1,7 +1,7 @@
 # Geeklog FAQ Plugin
 
 * Maintainers: [Geeklog Community Members](https://github.com/Geeklog-Plugins/faq/graphs/contributors)
-* Development branch 1.3.0 supports: Geeklog v2.1.1 through 2.2.2 (PHP 5.6 through 8.1 target)
+* Development branch 1.3.0 requires Geeklog 2.2.2 or later. PHP compatibility and Geeklog 2.2.3 validation are in progress.
 
 ## Summary
 
@@ -168,15 +168,9 @@ to render the managed FAQs associated with the current content without repeating
 
 For Articles, `[faq-context]` uses the same relation engine as automatic rendering: direct relations, Topic inheritance, duplicate suppression and external-FAQ protection remain consistent.
 
-### Geeklog 2.1.1 compatibility
+### Geeklog compatibility
 
-FAQ 1.3.0 keeps one codebase for Geeklog 2.1.1 through 2.2.2.
-
-The plugin feature-detects newer integration surfaces. Core FAQ management, permissions, search, autotags, associations and manual contextual placement do not require Geeklog 2.2.2.
-
-When an older host provider does not call `PLG_itemDisplay()`, use `faqembed` or `faqrelated` for manual placement instead of coupling FAQ to the provider's SQL tables.
-
-Subtype-aware lifecycle calls are used only on Geeklog 2.2.2 and later.
+FAQ 1.3.0 requires Geeklog 2.2.2 or later. Historical plugin upgrade paths remain supported subject to migration testing. Optional provider features remain feature-detected.
 
 ### Installable archive
 
