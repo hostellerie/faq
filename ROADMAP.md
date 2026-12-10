@@ -1,5 +1,17 @@
 # FAQ 1.3.0 Roadmap
 
+## Release hardening — 2026-12-10 (current, supersedes older compatibility targets below)
+
+- [ ] Consolidate lang: confirmed 0 ahead / 18 behind at baseline 90ea38eb1da65b7dc92078d225e92465aba561e0; lang tip 56f56dbfab6b9fb6c35d92364a609b0ece79a5be. Verify translation changes, open PRs and build references before deleting.
+- [ ] Require Geeklog 2.2.2 or later; preserve historical plugin data migrations; align installer, manifest, documentation and PHP CI. Remove only obsolete Core compatibility paths, not optional provider capability checks.
+- [ ] Support TinyMCE via Core AdvancedEditor; preserve unedited HTML, source mode, permissions, filtering and media insertion. Keep adapter-based CKEditor support on 2.2.2 where available.
+- [ ] Correct search: real FAQ timestamps, no fabricated category dates, date-range semantics, both FAQ and category ACLs, safe query and author parameters, all sorts and pagination. Production legacy query differs from current development code; Core resilience tracked independently in Geeklog-Core/geeklog#1333.
+- [ ] Audit language loader and UTF-8 fallback, SQL installation syntax, CSRF, XSS and PHP compatibility; MySQL/MariaDB tests; PostgreSQL only if supported.
+- [ ] Validate new install and upgrade from 1.2.0.3 and development 1.3.0, preserve data, test editors in browser and search with strict SQL modes.
+- [ ] Update changelog/docs, build and inspect ZIP, verify CI and functional tests before release. No official publication until validation.
+
+Baseline audit: master installer declares 1.2.0.3, development declares 1.3.0. Release/tag inventory and functional tests remain pending. Historical roadmap below is retained for context; its 2.1.1 support target is superseded.
+
 Status: **release hardening**
 Branch: `develop-1.3.0`
 
